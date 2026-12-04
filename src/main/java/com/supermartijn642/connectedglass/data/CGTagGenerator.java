@@ -82,9 +82,12 @@ public class CGTagGenerator extends TagGenerator {
         panesTinted.forEach(this.blockTag("c", "glass_panes/tinted")::add);
         panesTinted.stream().map(Block::asItem).forEach(this.itemTag("c", "glass_panes/tinted")::add);
 
-        // Impermeable tag
+        // Vanilla behaviour tags
         TagBuilder<Block> impermeable = this.blockTag(BlockTags.IMPERMEABLE);
         for(CGGlassType type : CGGlassType.values())
             type.blocks.forEach(impermeable::add);
+        TagBuilder<Block> blocksMotion = this.blockTag(BlockTags.BLOCKS_MOTION_NO_LEAVES);
+        for(CGGlassType type : CGGlassType.values())
+            type.blocks.forEach(blocksMotion::add);
     }
 }
