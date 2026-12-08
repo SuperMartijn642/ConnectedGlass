@@ -6,8 +6,7 @@ dependencies {
     // Core library
     implementation "curse.maven:supermartijn642s-core-lib-454372:${core_library_file}"
     // Fusion
-//    implementation "curse.maven:fusion-854949:${fusion_file}"
-    implementation "com.supermartijn642:fusion:1.3.17-fabric-mc26.4"
+    implementation "curse.maven:fusion-854949:${fusion_file}"
     // Rechiseled
 //    implementation "curse.maven:rechiseled-558998:${rechiseled_file}"
     implementation "com.supermartijn642:rechiseled:1.2.6-fabric-mc26.4"
