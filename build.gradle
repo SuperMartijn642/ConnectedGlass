@@ -4,8 +4,7 @@ plugins {
 
 dependencies {
     // Core library
-//    implementation "curse.maven:supermartijn642s-core-lib-454372:${core_library_file}"
-    implementation "com.supermartijn642:supermartijn642corelib:1.1.27-neoforge-mc26.4"
+    implementation "curse.maven:supermartijn642s-core-lib-454372:${core_library_file}"
     // Fusion
 //    implementation "curse.maven:fusion-854949:${fusion_file}"
     implementation "com.supermartijn642:fusion:1.3.17-neoforge-mc26.4"
