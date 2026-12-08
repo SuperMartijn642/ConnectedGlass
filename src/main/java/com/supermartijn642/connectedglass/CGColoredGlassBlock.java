@@ -1,6 +1,7 @@
 package com.supermartijn642.connectedglass;
 
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.CommonColors;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.BeaconBeamBlock;
 
@@ -16,8 +17,12 @@ public class CGColoredGlassBlock extends CGGlassBlock implements BeaconBeamBlock
         this.color = color;
     }
 
-    @Override
-    public DyeColor getColor(){
+    public DyeColor getDyeColor(){
         return this.color;
+    }
+
+    @Override
+    public int getColor(){
+        return CommonColors.TEXTURE_TINT_COLORS.pick(this.color);
     }
 }

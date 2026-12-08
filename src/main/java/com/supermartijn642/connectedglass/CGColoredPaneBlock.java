@@ -13,8 +13,12 @@ public class CGColoredPaneBlock extends CGPaneBlock implements BeaconBeamBlock {
         super(identifier, block);
     }
 
+    public DyeColor getDyeColor(){
+        return ((CGColoredGlassBlock)this.block).getDyeColor();
+    }
+
     @Override
-    public DyeColor getColor(){
+    public int getColor(){
         return ((CGColoredGlassBlock)this.block).getColor();
     }
 }
