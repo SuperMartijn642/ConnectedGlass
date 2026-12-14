@@ -5,13 +5,13 @@ import com.supermartijn642.core.generator.RecipeGenerator;
 import com.supermartijn642.core.generator.ResourceCache;
 import com.supermartijn642.core.registry.Registries;
 import net.minecraft.world.item.DyeColor;
-import net.minecraft.world.level.block.BeaconBeamBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ColorCollection;
 
-import java.util.ArrayList;
 import java.util.EnumMap;
-import java.util.List;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 /**
  * Created 5/15/2020 by SuperMartijn642
@@ -19,10 +19,10 @@ import java.util.List;
 public class CGRecipeGenerator extends RecipeGenerator {
 
     private Block vanillaBlock;
-    private final List<Block> vanillaBlocks = new ArrayList<>();
+    private final Map<Block,DyeColor> vanillaBlocks = new LinkedHashMap<>();
     private final EnumMap<DyeColor,Block> vanillaColoredBlocks = new EnumMap<>(DyeColor.class);
     private Block vanillaPane;
-    private final List<Block> vanillaPanes = new ArrayList<>();
+    private final Map<Block,DyeColor> vanillaPanes = new LinkedHashMap<>();
     private final EnumMap<DyeColor,Block> vanillaColoredPanes = new EnumMap<>(DyeColor.class);
 
     public CGRecipeGenerator(ResourceCache cache){
@@ -39,7 +39,7 @@ public class CGRecipeGenerator extends RecipeGenerator {
         for(CGGlassType type : CGGlassType.values()){
             // blocks from previous type
             for(CGGlassBlock block : type.blocks){
-                DyeColor color = block instanceof CGColoredGlassBlock ? ((CGColoredGlassBlock)block).getColor() : null;
+                DyeColor color = block instanceof CGColoredGlassBlock ? ((CGColoredGlassBlock)block).getDyeColor() : null;
                 Block previous = type.isTinted ?
                     lastTypeTinted == null ? color == null ? Blocks.TINTED_GLASS : null : lastTypeTinted.getBlock(color) :
                     lastType == null ? this.getVanillaBlock(color) : lastType.getBlock(color);
@@ -59,15 +59,15 @@ public class CGRecipeGenerator extends RecipeGenerator {
                     .pattern("ABA")
                     .pattern("AAA")
                     .input('A', type.block)
-                    .input('B', block.getColor().getTag())
+                    .input('B', block.getDyeColor().getTag())
                     .unlockedBy(type.block)
-                    .unlockedBy(block.getColor().getTag());
+                    .unlockedBy(block.getDyeColor().getTag());
             }
 
             if(type.hasPanes){
                 // panes from previous type
                 for(CGPaneBlock pane : type.panes){
-                    DyeColor color = pane instanceof CGColoredPaneBlock ? ((CGColoredPaneBlock)pane).getColor() : null;
+                    DyeColor color = pane instanceof CGColoredPaneBlock ? ((CGColoredPaneBlock)pane).getDyeColor() : null;
                     Block previous = type.isTinted ?
                         lastTypeTinted == null ? null : lastTypeTinted.getPane(color) :
                         lastType == null ? this.getVanillaPane(color) : lastType.getPane(color);
@@ -87,14 +87,14 @@ public class CGRecipeGenerator extends RecipeGenerator {
                         .pattern("ABA")
                         .pattern("AAA")
                         .input('A', type.pane)
-                        .input('B', pane.getColor().getTag())
+                        .input('B', pane.getDyeColor().getTag())
                         .unlockedBy(type.pane)
-                        .unlockedBy(pane.getColor().getTag());
+                        .unlockedBy(pane.getDyeColor().getTag());
                 }
 
                 // panes from blocks
                 for(CGGlassBlock block : type.blocks){
-                    DyeColor color = block instanceof CGColoredGlassBlock ? ((CGColoredGlassBlock)block).getColor() : null;
+                    DyeColor color = block instanceof CGColoredGlassBlock ? ((CGColoredGlassBlock)block).getDyeColor() : null;
                     CGPaneBlock pane = type.getPane(color);
                     this.shaped(Registries.BLOCKS.getIdentifier(pane).getPath() + "3", pane, 16)
                         .pattern("AAA")
@@ -111,8 +111,9 @@ public class CGRecipeGenerator extends RecipeGenerator {
         }
 
         // blocks from previous type to vanilla
-        for(Block block : this.vanillaBlocks){
-            DyeColor color = block instanceof BeaconBeamBlock ? ((BeaconBeamBlock)block).getColor() : null;
+        for(Map.Entry<Block,DyeColor> entry : this.vanillaBlocks.entrySet()){
+            Block block = entry.getKey();
+            DyeColor color = entry.getValue();
             Block previous = lastType.getBlock(color);
             this.shaped("vanilla_" + Registries.BLOCKS.getIdentifier(block).getPath(), block, 4)
                 .pattern("AA")
@@ -122,8 +123,9 @@ public class CGRecipeGenerator extends RecipeGenerator {
         }
 
         // panes from previous type to vanilla
-        for(Block pane : this.vanillaPanes){
-            DyeColor color = pane instanceof BeaconBeamBlock ? ((BeaconBeamBlock)pane).getColor() : null;
+        for(Map.Entry<Block,DyeColor> entry : this.vanillaPanes.entrySet()){
+            Block pane = entry.getKey();
+            DyeColor color = entry.getValue();
             Block previous = lastType.getPane(color);
             this.shaped("vanilla_" + Registries.BLOCKS.getIdentifier(pane).getPath(), pane, 4)
                 .pattern("AA")
@@ -142,13 +144,12 @@ public class CGRecipeGenerator extends RecipeGenerator {
     }
 
     private void gatherVanillaBlocks(){
-        this.addVanillaBlock(Blocks.GLASS);
-        Blocks.STAINED_GLASS.forEach(this::addVanillaBlock);
+        this.addVanillaBlock(Blocks.GLASS, null);
+        ColorCollection.zipApply(ColorCollection.VALUES, Blocks.STAINED_GLASS, (color, block) -> this.addVanillaBlock(block, color));
     }
 
-    private void addVanillaBlock(Block block){
-        this.vanillaBlocks.add(block);
-        DyeColor color = block instanceof BeaconBeamBlock ? ((BeaconBeamBlock)block).getColor() : null;
+    private void addVanillaBlock(Block block, DyeColor color){
+        this.vanillaBlocks.put(block, color);
         if(color == null)
             this.vanillaBlock = block;
         else
@@ -156,13 +157,12 @@ public class CGRecipeGenerator extends RecipeGenerator {
     }
 
     private void gatherVanillaPanes(){
-        this.addVanillaPane(Blocks.GLASS_PANE);
-        Blocks.STAINED_GLASS_PANE.forEach(this::addVanillaPane);
+        this.addVanillaPane(Blocks.GLASS_PANE, null);
+        ColorCollection.zipApply(ColorCollection.VALUES, Blocks.STAINED_GLASS_PANE, (color, pane) -> this.addVanillaPane(pane, color));
     }
 
-    private void addVanillaPane(Block pane){
-        this.vanillaPanes.add(pane);
-        DyeColor color = pane instanceof BeaconBeamBlock ? ((BeaconBeamBlock)pane).getColor() : null;
+    private void addVanillaPane(Block pane, DyeColor color){
+        this.vanillaPanes.put(pane, color);
         if(color == null)
             this.vanillaPane = pane;
         else

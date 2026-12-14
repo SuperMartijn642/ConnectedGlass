@@ -64,8 +64,8 @@ public class CGTagGenerator extends TagGenerator {
         glass.forEach(this.blockTag(Tags.Blocks.GLASS_BLOCKS)::add);
         glass.stream().map(Block::asItem).forEach(this.itemTag(Tags.Items.GLASS_BLOCKS)::add);
         glassColored.forEach(b -> {
-            this.blockTag(COLORED_BLOCK_TAGS[b.getColor().getId()]).add(b);
-            this.itemTag(COLORED_ITEM_TAGS[b.getColor().getId()]).add(b.asItem());
+            this.blockTag(COLORED_BLOCK_TAGS[b.getDyeColor().getId()]).add(b);
+            this.itemTag(COLORED_ITEM_TAGS[b.getDyeColor().getId()]).add(b.asItem());
         });
         glassColorless.forEach(this.blockTag(Tags.Blocks.GLASS_BLOCKS_COLORLESS)::add);
         glassColorless.stream().map(Block::asItem).forEach(this.itemTag(Tags.Items.GLASS_BLOCKS_COLORLESS)::add);
@@ -74,8 +74,8 @@ public class CGTagGenerator extends TagGenerator {
         panes.forEach(this.blockTag(Tags.Blocks.GLASS_PANES)::add);
         panes.stream().map(Block::asItem).forEach(this.itemTag(Tags.Items.GLASS_PANES)::add);
         panesColored.forEach(b -> {
-            this.blockTag(COLORED_BLOCK_TAGS[b.getColor().getId()]).add(b);
-            this.itemTag(COLORED_ITEM_TAGS[b.getColor().getId()]).add(b.asItem());
+            this.blockTag(COLORED_BLOCK_TAGS[b.getDyeColor().getId()]).add(b);
+            this.itemTag(COLORED_ITEM_TAGS[b.getDyeColor().getId()]).add(b.asItem());
         });
         panesColorless.forEach(this.blockTag(Tags.Blocks.GLASS_PANES_COLORLESS)::add);
         panesColorless.stream().map(Block::asItem).forEach(this.itemTag(Tags.Items.GLASS_PANES_COLORLESS)::add);
