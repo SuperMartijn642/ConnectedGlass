@@ -16,19 +16,19 @@
         16.0
       ],
       "faces": {
-        "down": {
-          "texture": "#edge"
-        },
         "north": {
           "texture": "#edge"
         },
-        "east": {
+        "down": {
+          "texture": "#edge"
+        },
+        "west": {
           "texture": "#all"
         },
         "up": {
           "texture": "#edge"
         },
-        "west": {
+        "east": {
           "texture": "#all"
         },
         "south": {
