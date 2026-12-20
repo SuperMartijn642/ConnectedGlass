@@ -6,7 +6,7 @@ dependencies {
     // Core library
     modImplementation "curse.maven:supermartijn642s-core-lib-454372:${core_library_file}"
     // Fusion
-    modImplementation "curse.maven:fusion-854949:${fusion_file}"
+    modImplementation "maven.modrinth:fusion-connected-textures:${fusion_version}"
 
     // Rechiseled
     modImplementation "curse.maven:rechiseled-558998:${rechiseled_file}"

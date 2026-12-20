@@ -7,29 +7,24 @@
   "connections": {
     "predicates": [
       {
-        "predicates": [
-          {
-            "block": "connectedglass:clear_glass_light_blue_pane",
-            "properties": {
-              "east": [
-                "true"
-              ]
-            },
-            "type": "fusion:match_state"
-          },
-          {
-            "directions": [
-              "bottom_left",
-              "bottom_right",
-              "left",
-              "right",
-              "top_left",
-              "top_right"
-            ],
-            "type": "fusion:is_direction"
-          }
+        "block": "connectedglass:clear_glass_light_blue_pane",
+        "properties": {
+          "east": [
+            "true"
+          ]
+        },
+        "type": "fusion:match_state"
+      },
+      {
+        "directions": [
+          "bottom_left",
+          "bottom_right",
+          "left",
+          "right",
+          "top_left",
+          "top_right"
         ],
-        "type": "fusion:or"
+        "type": "fusion:is_direction"
       }
     ],
     "type": "fusion:or"

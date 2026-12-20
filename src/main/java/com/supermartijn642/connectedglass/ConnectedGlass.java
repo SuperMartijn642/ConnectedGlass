@@ -18,7 +18,7 @@ public class ConnectedGlass {
 
     public ConnectedGlass(){
         register();
-        DistExecutor.safeRunWhenOn(Dist.CLIENT, () -> ConnectedGlassClient::register);
+        DistExecutor.unsafeRunWhenOn(Dist.CLIENT, () -> ConnectedGlassClient::register);
         registerGenerators();
     }
 
