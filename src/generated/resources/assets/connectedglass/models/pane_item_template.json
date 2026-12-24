@@ -19,19 +19,19 @@
         "south": {
           "texture": "#edge"
         },
-        "up": {
+        "north": {
           "texture": "#edge"
         },
         "down": {
           "texture": "#edge"
         },
-        "east": {
+        "west": {
           "texture": "#all"
         },
-        "north": {
+        "up": {
           "texture": "#edge"
         },
-        "west": {
+        "east": {
           "texture": "#all"
         }
       }

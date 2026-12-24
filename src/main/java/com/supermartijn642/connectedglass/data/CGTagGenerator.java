@@ -45,6 +45,7 @@ public class CGTagGenerator extends TagGenerator {
         ArrayList<CGColoredGlassBlock> glassColored = new ArrayList<>();
         ArrayList<Block> glassColorless = new ArrayList<>();
         ArrayList<Block> glassTinted = new ArrayList<>();
+        ArrayList<Block> glassSilica = new ArrayList<>();
         ArrayList<Block> panes = new ArrayList<>();
         ArrayList<CGColoredPaneBlock> panesColored = new ArrayList<>();
         ArrayList<Block> panesColorless = new ArrayList<>();
@@ -57,6 +58,7 @@ public class CGTagGenerator extends TagGenerator {
             else{
                 glassColored.addAll(type.colored_blocks.values());
                 glassColorless.add(type.block);
+                glassSilica.addAll(type.blocks);
             }
             if(type.hasPanes){
                 panes.addAll(type.panes);
@@ -81,6 +83,8 @@ public class CGTagGenerator extends TagGenerator {
         glassColorless.stream().map(Block::asItem).forEach(this.itemTag(Tags.Items.GLASS_COLORLESS)::add);
         glassTinted.forEach(this.blockTag(Tags.Blocks.GLASS_TINTED)::add);
         glassTinted.stream().map(Block::asItem).forEach(this.itemTag(Tags.Items.GLASS_TINTED)::add);
+        glassSilica.forEach(this.blockTag(Tags.Blocks.GLASS_SILICA)::add);
+        glassSilica.stream().map(Block::asItem).forEach(this.itemTag(Tags.Items.GLASS_SILICA)::add);
         panes.forEach(this.blockTag(Tags.Blocks.GLASS_PANES)::add);
         panes.stream().map(Block::asItem).forEach(this.itemTag(Tags.Items.GLASS_PANES)::add);
         panesColored.forEach(this.blockTag(Tags.Blocks.STAINED_GLASS_PANES)::add);
