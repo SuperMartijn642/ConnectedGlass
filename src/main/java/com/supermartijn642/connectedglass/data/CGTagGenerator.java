@@ -31,9 +31,17 @@ public class CGTagGenerator extends TagGenerator {
                 this.blockTag(ConventionalBlockTags.GLASS_BLOCKS_COLORLESS).add(type.block);
                 this.itemTag(ConventionalItemTags.GLASS_BLOCKS_COLORLESS).add(type.block.asItem());
             }
+            type.colored_blocks.forEach((color, block) -> {
+                this.blockTag("c", "dyed/" + color.getName()).add(block);
+                this.itemTag("c", "dyed/" + color.getName()).add(block.asItem());
+            });
             if(type.hasPanes){
                 type.panes.forEach(this.blockTag(ConventionalBlockTags.GLASS_PANES)::add);
                 type.panes.stream().map(Block::asItem).forEach(this.itemTag(ConventionalItemTags.GLASS_PANES)::add);
+                type.colored_panes.forEach((color, pane) -> {
+                    this.blockTag("c", "dyed/" + color.getName()).add(pane);
+                    this.itemTag("c", "dyed/" + color.getName()).add(pane.asItem());
+                });
                 if(!type.isTinted){
                     this.blockTag(ConventionalBlockTags.GLASS_PANES_COLORLESS).add(type.pane);
                     this.itemTag(ConventionalItemTags.GLASS_PANES_COLORLESS).add(type.pane.asItem());
