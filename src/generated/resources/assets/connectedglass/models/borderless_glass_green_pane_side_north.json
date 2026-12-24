@@ -17,14 +17,22 @@
             }
           },
           {
-            "type": "fusion:is_direction",
-            "directions": [
-              "bottom_left",
-              "bottom_right",
-              "left",
-              "right",
-              "top_left",
-              "top_right"
+            "type": "fusion:and",
+            "predicates": [
+              {
+                "type": "fusion:is_same_block"
+              },
+              {
+                "type": "fusion:is_direction",
+                "directions": [
+                  "bottom_left",
+                  "bottom_right",
+                  "left",
+                  "right",
+                  "top_left",
+                  "top_right"
+                ]
+              }
             ]
           }
         ]
