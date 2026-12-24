@@ -125,5 +125,5 @@
   "block.connectedglass.tinted_borderless_glass_white": "연결된 차광 하얀색 색유리",
   "block.connectedglass.tinted_borderless_glass_yellow": "연결된 차광 노란색 색유리",
   
-  "itemGroup.connectedglass": "Connected Glass"
+  "connectedglass.item_group": "Connected Glass"
 }
