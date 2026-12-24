@@ -83,7 +83,7 @@ public class CGFusionModelGenerator extends FusionModelProvider {
                     .parent(new ResourceLocation("connectedglass", "block/template_glass_pane_side"))
                     .material("pane", new ResourceLocation("connectedglass", texture))
                     .material("edge", new ResourceLocation("connectedglass", texture + "_edge"))
-                    .defaultConnections(DefaultConnectionPredicates.matchState(List.of(block), Pair.of(CGPaneBlock.NORTH, true)).or(notUpOrDown))
+                    .defaultConnections(DefaultConnectionPredicates.matchState(List.of(block), Pair.of(CGPaneBlock.NORTH, true)).or(DefaultConnectionPredicates.isSameBlock().and(notUpOrDown)))
                     .build()
             )
         );
@@ -94,7 +94,7 @@ public class CGFusionModelGenerator extends FusionModelProvider {
                     .parent(new ResourceLocation("connectedglass", "block/template_glass_pane_side"))
                     .material("pane", new ResourceLocation("connectedglass", texture))
                     .material("edge", new ResourceLocation("connectedglass", texture + "_edge"))
-                    .defaultConnections(DefaultConnectionPredicates.matchState(List.of(block), Pair.of(CGPaneBlock.EAST, true)).or(notUpOrDown))
+                    .defaultConnections(DefaultConnectionPredicates.matchState(List.of(block), Pair.of(CGPaneBlock.EAST, true)).or(DefaultConnectionPredicates.isSameBlock().and(notUpOrDown)))
                     .build()
             )
         );
@@ -105,7 +105,7 @@ public class CGFusionModelGenerator extends FusionModelProvider {
                     .parent(new ResourceLocation("connectedglass", "block/template_glass_pane_side_alt"))
                     .material("pane", new ResourceLocation("connectedglass", texture))
                     .material("edge", new ResourceLocation("connectedglass", texture + "_edge"))
-                    .defaultConnections(DefaultConnectionPredicates.matchState(List.of(block), Pair.of(CGPaneBlock.SOUTH, true)).or(notUpOrDown))
+                    .defaultConnections(DefaultConnectionPredicates.matchState(List.of(block), Pair.of(CGPaneBlock.SOUTH, true)).or(DefaultConnectionPredicates.isSameBlock().and(notUpOrDown)))
                     .build()
             )
         );
@@ -116,7 +116,7 @@ public class CGFusionModelGenerator extends FusionModelProvider {
                     .parent(new ResourceLocation("connectedglass", "block/template_glass_pane_side_alt"))
                     .material("pane", new ResourceLocation("connectedglass", texture))
                     .material("edge", new ResourceLocation("connectedglass", texture + "_edge"))
-                    .defaultConnections(DefaultConnectionPredicates.matchState(List.of(block), Pair.of(CGPaneBlock.WEST, true)).or(notUpOrDown))
+                    .defaultConnections(DefaultConnectionPredicates.matchState(List.of(block), Pair.of(CGPaneBlock.WEST, true)).or(DefaultConnectionPredicates.isSameBlock().and(notUpOrDown)))
                     .build()
             )
         );
