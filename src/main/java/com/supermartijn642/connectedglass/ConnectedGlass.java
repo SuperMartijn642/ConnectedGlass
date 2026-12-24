@@ -85,16 +85,23 @@ public class ConnectedGlass {
             }
 
             if(type.hasPanes){
+                // The 'blockPane' names are the old names, kept for modpacks which use them
                 type.panes.forEach(pane -> {
+                    OreDictionary.registerOre("paneGlass", pane);
+                    OreDictionary.registerOre("paneGlass", Item.getItemFromBlock(pane));
                     OreDictionary.registerOre("blockPane", pane);
                     OreDictionary.registerOre("blockPane", Item.getItemFromBlock(pane));
                 });
 
                 if(!type.isTinted){
+                    OreDictionary.registerOre("paneGlassColorless", type.pane);
+                    OreDictionary.registerOre("paneGlassColorless", Item.getItemFromBlock(type.pane));
                     OreDictionary.registerOre("blockPaneColorless", type.pane);
                     OreDictionary.registerOre("blockPaneColorless", Item.getItemFromBlock(type.pane));
                     type.colored_panes.forEach((color, pane) -> {
                         String name = color == EnumDyeColor.SILVER ? "LightGray" : color.getUnlocalizedName().toUpperCase().charAt(0) + color.getUnlocalizedName().substring(1);
+                        OreDictionary.registerOre("paneGlass" + name, pane);
+                        OreDictionary.registerOre("paneGlass" + name, Item.getItemFromBlock(pane));
                         OreDictionary.registerOre("blockPane" + name, pane);
                         OreDictionary.registerOre("blockPane" + name, Item.getItemFromBlock(pane));
                         OreDictionary.registerOre("blockPaneColored", pane);
@@ -103,5 +110,7 @@ public class ConnectedGlass {
                 }
             }
         }
+        OreDictionary.registerOre("blockGlass", tinted_glass);
+        OreDictionary.registerOre("blockGlass", Item.getItemFromBlock(tinted_glass));
     }
 }
