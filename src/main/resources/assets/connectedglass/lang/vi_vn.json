@@ -125,5 +125,5 @@
   "block.connectedglass.tinted_borderless_glass_white": "Thủy tinh liền mờ được nhuộm trắng",
   "block.connectedglass.tinted_borderless_glass_yellow": "Thủy tinh liền mờ được nhuộm vàng",
 
-  "itemGroup.connectedglass": "Thủy tinh liền"
+  "connectedglass.item_group": "Thủy tinh liền"
 }
