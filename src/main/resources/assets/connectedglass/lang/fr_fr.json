@@ -127,5 +127,5 @@
 
   "block.connectedglass.tinted_glass": "Verre teinté",
 
-  "itemGroup.connectedglass": "Verre connecté"
+  "connectedglass.item_group": "Verre connecté"
 }
