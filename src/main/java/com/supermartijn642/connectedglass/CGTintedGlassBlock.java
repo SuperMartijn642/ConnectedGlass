@@ -1,6 +1,7 @@
 package com.supermartijn642.connectedglass;
 
 import net.minecraft.block.BlockState;
+import net.minecraft.block.material.MaterialColor;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.IBlockReader;
 
@@ -10,7 +11,7 @@ import net.minecraft.world.IBlockReader;
 public class CGTintedGlassBlock extends CGGlassBlock {
 
     public CGTintedGlassBlock(String texture, boolean connected){
-        super(texture, connected);
+        super(texture, connected, MaterialColor.COLOR_GRAY);
     }
 
     @Override
