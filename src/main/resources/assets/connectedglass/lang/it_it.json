@@ -127,5 +127,5 @@
 
   "block.connectedglass.tinted_glass": "Vetro colorato",
 
-  "itemGroup.connectedglass": "Vetro connesso"
+  "connectedglass.item_group": "Vetro connesso"
 }
