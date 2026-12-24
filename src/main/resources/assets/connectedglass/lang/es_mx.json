@@ -79,7 +79,7 @@
   "block.connectedglass.scratched_glass_gray":"Vidrio Rayado Gris",
   "block.connectedglass.scratched_glass_green":"Vidrio Rayado Verde",
   "block.connectedglass.scratched_glass_light_blue":"Vidrio Rayado Azul Claro",
-  "block.connectedglass.scratched_glass_silver":"Vidrio Rayado Gris Claro",
+  "block.connectedglass.scratched_glass_light_gray":"Vidrio Rayado Gris Claro",
   "block.connectedglass.scratched_glass_lime":"Vidrio Rayado Verde Lima",
   "block.connectedglass.scratched_glass_magenta":"Vidrio Rayado Magenta",
   "block.connectedglass.scratched_glass_orange":"Vidrio Rayado Naranja",
@@ -91,7 +91,7 @@
 
   "block.connectedglass.scratched_glass_pane": "Panel de Vidrio Rayado",
   "block.connectedglass.scratched_glass_black_pane": "Panel de Vidrio Rayado Negro",
-  "block.connectedglass.scratched_glass_blue_pane": "Panel de  Rayado Azul",
+  "block.connectedglass.scratched_glass_blue_pane": "Panel de Vidrio Rayado Azul",
   "block.connectedglass.scratched_glass_brown_pane": "Panel de Vidrio Rayado Café",
   "block.connectedglass.scratched_glass_cyan_pane": "Panel de Vidrio Rayado Cian",
   "block.connectedglass.scratched_glass_gray_pane": "Panel de Vidrio Rayado Gris",
