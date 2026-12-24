@@ -6,6 +6,7 @@
     "connectedglass:clear_glass_green",
     "connectedglass:clear_glass_green_pane",
     "connectedglass:scratched_glass_green",
-    "connectedglass:scratched_glass_green_pane"
+    "connectedglass:scratched_glass_green_pane",
+    "connectedglass:tinted_borderless_glass_green"
   ]
 }
