@@ -22,12 +22,17 @@ public class CGTagGenerator extends TagGenerator {
     @Override
     public void generate(){
         ArrayList<Block> glass = new ArrayList<>();
+        ArrayList<Block> panes = new ArrayList<>();
 
-        for(CGGlassType type : CGGlassType.values())
+        for(CGGlassType type : CGGlassType.values()){
             glass.addAll(type.blocks);
+            panes.addAll(type.panes);
+        }
 
         glass.forEach(this.blockTag(ConventionalBlockTags.GLASS_BLOCKS)::add);
         glass.stream().map(Block::asItem).forEach(this.itemTag(ConventionalItemTags.GLASS_BLOCKS)::add);
+        panes.forEach(this.blockTag(ConventionalBlockTags.GLASS_PANES)::add);
+        panes.stream().map(Block::asItem).forEach(this.itemTag(ConventionalItemTags.GLASS_PANES)::add);
 
         // Impermeable tag
         TagBuilder<Block> impermeable = this.blockTag(BlockTags.IMPERMEABLE);
