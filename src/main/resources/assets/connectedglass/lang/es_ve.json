@@ -79,7 +79,7 @@
   "block.connectedglass.scratched_glass_gray":"Cristal Rayado Gris",
   "block.connectedglass.scratched_glass_green":"Cristal Rayado Verde",
   "block.connectedglass.scratched_glass_light_blue":"Cristal Rayado Azul Cielo",
-  "block.connectedglass.scratched_glass_silver":"Cristal Rayado Gris Claro",
+  "block.connectedglass.scratched_glass_light_gray":"Cristal Rayado Gris Claro",
   "block.connectedglass.scratched_glass_lime":"Cristal Rayado Verde Limón",
   "block.connectedglass.scratched_glass_magenta":"Cristal Rayado Magenta",
   "block.connectedglass.scratched_glass_orange":"Cristal Rayado Naranja",
@@ -91,7 +91,7 @@
 
   "block.connectedglass.scratched_glass_pane": "Panel de Cristal Rayado",
   "block.connectedglass.scratched_glass_black_pane": "Panel de Cristal Rayado Negro",
-  "block.connectedglass.scratched_glass_blue_pane": "Panel de  Rayado Azul",
+  "block.connectedglass.scratched_glass_blue_pane": "Panel de Cristal Rayado Azul",
   "block.connectedglass.scratched_glass_brown_pane": "Panel de Cristal Rayado Marrón",
   "block.connectedglass.scratched_glass_cyan_pane": "Panel de Cristal Rayado Turqueza",
   "block.connectedglass.scratched_glass_gray_pane": "Panel de Cristal Rayado Gris",
