@@ -127,5 +127,5 @@
 
   "block.connectedglass.tinted_glass": "Тонированное стекло",
 
-  "itemGroup.connectedglass": "Соединяемые Стёкла"						  
+  "connectedglass.item_group": "Соединяемые Стёкла"						  
 }
