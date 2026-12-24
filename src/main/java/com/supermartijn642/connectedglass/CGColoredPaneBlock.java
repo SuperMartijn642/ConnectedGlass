@@ -1,8 +1,10 @@
 package com.supermartijn642.connectedglass;
 
+import net.minecraft.block.material.MapColor;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.item.EnumDyeColor;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
 import javax.annotation.Nullable;
@@ -18,6 +20,11 @@ public class CGColoredPaneBlock extends CGPaneBlock {
 
     public EnumDyeColor getColor(){
         return ((CGColoredGlassBlock)this.block).getColor();
+    }
+
+    @Override
+    public MapColor getMapColor(IBlockState state, IBlockAccess level, BlockPos pos){
+        return this.block.getMapColor(state, level, pos);
     }
 
     @Nullable
