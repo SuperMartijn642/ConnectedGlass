@@ -16,15 +16,23 @@
         "type": "fusion:match_state"
       },
       {
-        "directions": [
-          "bottom_left",
-          "bottom_right",
-          "left",
-          "right",
-          "top_left",
-          "top_right"
+        "predicates": [
+          {
+            "type": "fusion:is_same_block"
+          },
+          {
+            "directions": [
+              "bottom_left",
+              "bottom_right",
+              "left",
+              "right",
+              "top_left",
+              "top_right"
+            ],
+            "type": "fusion:is_direction"
+          }
         ],
-        "type": "fusion:is_direction"
+        "type": "fusion:and"
       }
     ],
     "type": "fusion:or"
