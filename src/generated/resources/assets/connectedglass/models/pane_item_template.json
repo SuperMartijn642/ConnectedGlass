@@ -19,7 +19,7 @@
         "north": {
           "texture": "#edge"
         },
-        "down": {
+        "up": {
           "texture": "#edge"
         },
         "west": {
@@ -28,7 +28,7 @@
         "south": {
           "texture": "#edge"
         },
-        "up": {
+        "down": {
           "texture": "#edge"
         },
         "east": {
