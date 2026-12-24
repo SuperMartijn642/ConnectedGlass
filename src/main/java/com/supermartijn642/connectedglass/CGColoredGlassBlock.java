@@ -12,7 +12,7 @@ public class CGColoredGlassBlock extends CGGlassBlock implements BeaconBeamBlock
     private final DyeColor color;
 
     public CGColoredGlassBlock(ResourceLocation identifier, String texture, boolean connected, DyeColor color){
-        super(identifier, texture, connected);
+        super(identifier, texture, connected, color.getMapColor());
         this.color = color;
     }
 
