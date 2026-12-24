@@ -4,6 +4,7 @@ import net.minecraft.block.AbstractGlassBlock;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.SoundType;
 import net.minecraft.block.material.Material;
+import net.minecraft.block.material.MaterialColor;
 import net.minecraft.entity.EntitySpawnPlacementRegistry;
 import net.minecraft.entity.EntityType;
 import net.minecraft.util.ResourceLocation;
@@ -19,7 +20,11 @@ public class CGGlassBlock extends AbstractGlassBlock {
     public final boolean connected;
 
     public CGGlassBlock(String texture, boolean connected){
-        super(Properties.of(Material.GLASS).sound(SoundType.GLASS).strength(0.3f).noOcclusion());
+        this(texture, connected, MaterialColor.NONE);
+    }
+
+    public CGGlassBlock(String texture, boolean connected, MaterialColor mapColor){
+        super(Properties.of(Material.GLASS, mapColor).sound(SoundType.GLASS).strength(0.3f).noOcclusion());
         this.texture = new ResourceLocation("connectedglass", texture);
         this.connected = connected;
     }
