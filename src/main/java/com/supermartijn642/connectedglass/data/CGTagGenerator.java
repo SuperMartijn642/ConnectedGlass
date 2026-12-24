@@ -45,7 +45,9 @@ public class CGTagGenerator extends TagGenerator {
         for(CGGlassType type : CGGlassType.values())
             type.blocks.forEach(impermeable::add);
         TagBuilder<Block> blocksMotion = this.blockTag(BlockTags.BLOCKS_MOTION_NO_LEAVES);
-        for(CGGlassType type : CGGlassType.values())
+        for(CGGlassType type : CGGlassType.values()){
             type.blocks.forEach(blocksMotion::add);
+            type.panes.forEach(blocksMotion::add);
+        }
     }
 }
