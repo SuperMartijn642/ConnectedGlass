@@ -2,11 +2,11 @@
   "replace": false,
   "values": [
     "connectedglass:borderless_glass_red",
+    "connectedglass:borderless_glass_red_pane",
+    "connectedglass:clear_glass_red",
     "connectedglass:clear_glass_red_pane",
     "connectedglass:scratched_glass_red",
-    "connectedglass:clear_glass_red",
-    "connectedglass:tinted_borderless_glass_red",
-    "connectedglass:borderless_glass_red_pane",
-    "connectedglass:scratched_glass_red_pane"
+    "connectedglass:scratched_glass_red_pane",
+    "connectedglass:tinted_borderless_glass_red"
   ]
 }
