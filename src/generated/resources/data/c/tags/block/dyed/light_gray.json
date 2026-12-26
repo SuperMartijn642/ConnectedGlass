@@ -6,7 +6,7 @@
     "connectedglass:clear_glass_light_gray",
     "connectedglass:clear_glass_light_gray_pane",
     "connectedglass:scratched_glass_light_gray",
-    "connectedglass:tinted_borderless_glass_light_gray",
-    "connectedglass:scratched_glass_light_gray_pane"
+    "connectedglass:scratched_glass_light_gray_pane",
+    "connectedglass:tinted_borderless_glass_light_gray"
   ]
 }
