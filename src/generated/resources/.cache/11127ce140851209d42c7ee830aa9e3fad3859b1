@@ -1,4 +1,4 @@
-// 1.21.6	2026-12-26T00:33:11.7519798	Core Lib Generators
+// 1.21.6	2026-12-26T05:41:22.5912981	Core Lib Generators
 5852f9af63a37293452925af5538099ce214a364 assets/connectedglass/blockstates/borderless_glass.json
 f55c5ea2da88fd304e3305d4c490e2c3c7e45666 assets/connectedglass/blockstates/borderless_glass_black.json
 bcbdcaf36a60d440f9eaadb5374f0c39af61d218 assets/connectedglass/blockstates/borderless_glass_black_pane.json
@@ -289,7 +289,7 @@ f8e665c61a0873d45ca9d94eb2aaa4cd723d7d84 assets/connectedglass/models/item/scrat
 3401d3b58130cab427472839b8bf0dd14157f25b assets/connectedglass/models/item/scratched_glass_red_pane.json
 6db856dd0c8942544e5d614d9a6b81e69050a330 assets/connectedglass/models/item/scratched_glass_white_pane.json
 9b9f253f1625a16c3728e721349e3677154b9f9b assets/connectedglass/models/item/scratched_glass_yellow_pane.json
-1c587a5519b4878e668e0588c21d92d5bf669229 assets/connectedglass/models/pane_item_template.json
+4a8c87013315781416217710cb186b72259c3a6e assets/connectedglass/models/pane_item_template.json
 2d1dd048a5897c208b48e32e72557bfd7389d937 assets/minecraft/atlases/blocks.json
 f41223ffe7e2ea1c8fdafce2214074b55fd7fa83 data/connectedglass/advancement/recipes/misc/borderless_glass1.json
 586a122fff3bae8effa846f6bbd4d890ca9b274c data/connectedglass/advancement/recipes/misc/borderless_glass_black1.json
