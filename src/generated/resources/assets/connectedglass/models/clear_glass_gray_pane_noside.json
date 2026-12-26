@@ -1,8 +1,8 @@
 {
   "parent": "connectedglass:block/template_glass_pane_noside",
   "textures": {
-    "edge": "connectedglass:clear_glass/clear_glass_gray_edge",
-    "pane": "connectedglass:clear_glass/clear_glass_gray"
+    "pane": "connectedglass:clear_glass/clear_glass_gray",
+    "edge": "connectedglass:clear_glass/clear_glass_gray_edge"
   },
   "connections": {
     "type": "fusion:is_same_block"

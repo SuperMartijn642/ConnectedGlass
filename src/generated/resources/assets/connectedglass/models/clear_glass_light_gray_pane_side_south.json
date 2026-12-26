@@ -1,8 +1,8 @@
 {
   "parent": "connectedglass:block/template_glass_pane_side_alt",
   "textures": {
-    "edge": "connectedglass:clear_glass/clear_glass_light_gray_edge",
-    "pane": "connectedglass:clear_glass/clear_glass_light_gray"
+    "pane": "connectedglass:clear_glass/clear_glass_light_gray",
+    "edge": "connectedglass:clear_glass/clear_glass_light_gray_edge"
   },
   "connections": {
     "predicates": [

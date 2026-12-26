@@ -1,8 +1,8 @@
 {
   "parent": "connectedglass:block/template_glass_pane_noside_alt",
   "textures": {
-    "edge": "connectedglass:scratched_glass/scratched_glass_blue_edge",
-    "pane": "connectedglass:scratched_glass/scratched_glass_blue"
+    "pane": "connectedglass:scratched_glass/scratched_glass_blue",
+    "edge": "connectedglass:scratched_glass/scratched_glass_blue_edge"
   },
   "connections": {
     "type": "fusion:is_same_block"
