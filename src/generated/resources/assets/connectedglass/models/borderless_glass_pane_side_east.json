@@ -1,43 +1,38 @@
 {
   "parent": "connectedglass:block/template_glass_pane_side",
   "textures": {
-    "edge": "connectedglass:borderless_glass/borderless_glass_edge",
-    "pane": "connectedglass:borderless_glass/borderless_glass"
+    "pane": "connectedglass:borderless_glass/borderless_glass",
+    "edge": "connectedglass:borderless_glass/borderless_glass_edge"
   },
   "connections": {
     "predicates": [
       {
+        "block": "connectedglass:borderless_glass_pane",
+        "properties": {
+          "east": [
+            "true"
+          ]
+        },
+        "type": "fusion:match_state"
+      },
+      {
         "predicates": [
           {
-            "block": "connectedglass:borderless_glass_pane",
-            "properties": {
-              "east": [
-                "true"
-              ]
-            },
-            "type": "fusion:match_state"
+            "type": "fusion:is_same_block"
           },
           {
-            "predicates": [
-              {
-                "type": "fusion:is_same_block"
-              },
-              {
-                "directions": [
-                  "bottom_left",
-                  "bottom_right",
-                  "left",
-                  "right",
-                  "top_left",
-                  "top_right"
-                ],
-                "type": "fusion:is_direction"
-              }
+            "directions": [
+              "bottom_left",
+              "bottom_right",
+              "left",
+              "right",
+              "top_left",
+              "top_right"
             ],
-            "type": "fusion:and"
+            "type": "fusion:is_direction"
           }
         ],
-        "type": "fusion:or"
+        "type": "fusion:and"
       }
     ],
     "type": "fusion:or"

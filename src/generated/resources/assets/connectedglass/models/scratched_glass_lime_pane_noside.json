@@ -1,16 +1,11 @@
 {
   "parent": "connectedglass:block/template_glass_pane_noside",
   "textures": {
-    "edge": "connectedglass:scratched_glass/scratched_glass_lime_edge",
-    "pane": "connectedglass:scratched_glass/scratched_glass_lime"
+    "pane": "connectedglass:scratched_glass/scratched_glass_lime",
+    "edge": "connectedglass:scratched_glass/scratched_glass_lime_edge"
   },
   "connections": {
-    "predicates": [
-      {
-        "type": "fusion:is_same_block"
-      }
-    ],
-    "type": "fusion:or"
+    "type": "fusion:is_same_block"
   },
   "loader": "fusion:model",
   "type": "fusion:connecting"
