@@ -5,34 +5,29 @@
     "type": "fusion:or",
     "predicates": [
       {
-        "type": "fusion:or",
+        "type": "fusion:match_state",
+        "block": "connectedglass:clear_glass_magenta_pane",
+        "properties": {
+          "east": [
+            "true"
+          ]
+        }
+      },
+      {
+        "type": "fusion:and",
         "predicates": [
           {
-            "type": "fusion:match_state",
-            "block": "connectedglass:clear_glass_magenta_pane",
-            "properties": {
-              "east": [
-                "true"
-              ]
-            }
+            "type": "fusion:is_same_block"
           },
           {
-            "type": "fusion:and",
-            "predicates": [
-              {
-                "type": "fusion:is_same_block"
-              },
-              {
-                "type": "fusion:is_direction",
-                "directions": [
-                  "bottom_left",
-                  "bottom_right",
-                  "left",
-                  "right",
-                  "top_left",
-                  "top_right"
-                ]
-              }
+            "type": "fusion:is_direction",
+            "directions": [
+              "bottom_left",
+              "bottom_right",
+              "left",
+              "right",
+              "top_left",
+              "top_right"
             ]
           }
         ]
