@@ -5,12 +5,7 @@
     "pane": "connectedglass:clear_glass/clear_glass_brown"
   },
   "connections": {
-    "predicates": [
-      {
-        "type": "fusion:is_same_block"
-      }
-    ],
-    "type": "fusion:or"
+    "type": "fusion:is_same_block"
   },
   "loader": "fusion:model",
   "type": "fusion:connecting"
