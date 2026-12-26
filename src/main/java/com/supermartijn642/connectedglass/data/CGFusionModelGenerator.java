@@ -4,17 +4,18 @@ import com.supermartijn642.connectedglass.CGGlassType;
 import com.supermartijn642.connectedglass.CGPaneBlock;
 import com.supermartijn642.fusion.api.model.DefaultModelTypes;
 import com.supermartijn642.fusion.api.model.ModelInstance;
-import com.supermartijn642.fusion.api.model.data.ConnectingModelData;
-import com.supermartijn642.fusion.api.predicate.ConnectionDirection;
-import com.supermartijn642.fusion.api.predicate.ConnectionPredicate;
-import com.supermartijn642.fusion.api.predicate.DefaultConnectionPredicates;
+import com.supermartijn642.fusion.api.model.types.connecting.ConnectingModelData;
 import com.supermartijn642.fusion.api.provider.FusionModelProvider;
+import com.supermartijn642.fusion.api.texture.types.connecting.predicates.ConnectionDirection;
+import com.supermartijn642.fusion.api.texture.types.connecting.predicates.ConnectionPredicate;
+import com.supermartijn642.fusion.api.texture.types.connecting.predicates.DefaultConnectionPredicates;
 import com.supermartijn642.fusion.api.util.Pair;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.DyeColor;
 
 import java.util.Arrays;
+import java.util.List;
 
 /**
  * Created 26/09/2022 by SuperMartijn642
@@ -34,7 +35,7 @@ public class CGFusionModelGenerator extends FusionModelProvider {
                     DefaultModelTypes.CONNECTING,
                     ConnectingModelData.builder()
                         .parent(ResourceLocation.withDefaultNamespace("block/cube_all"))
-                        .texture("all", ResourceLocation.fromNamespaceAndPath("connectedglass", type.getRegistryName() + "/" + type.getRegistryName()))
+                        .material("all", ResourceLocation.fromNamespaceAndPath("connectedglass", type.getRegistryName() + "/" + type.getRegistryName()))
                         .build()
                 )
             );
@@ -44,7 +45,7 @@ public class CGFusionModelGenerator extends FusionModelProvider {
                         DefaultModelTypes.CONNECTING,
                         ConnectingModelData.builder()
                             .parent(ResourceLocation.withDefaultNamespace("block/cube_all"))
-                            .texture("all", ResourceLocation.fromNamespaceAndPath("connectedglass", type.getRegistryName() + "/" + type.getRegistryName(color)))
+                            .material("all", ResourceLocation.fromNamespaceAndPath("connectedglass", type.getRegistryName() + "/" + type.getRegistryName(color)))
                             .build()
                     )
                 );
@@ -68,9 +69,9 @@ public class CGFusionModelGenerator extends FusionModelProvider {
                 DefaultModelTypes.CONNECTING,
                 ConnectingModelData.builder()
                     .parent(ResourceLocation.fromNamespaceAndPath("connectedglass", "block/template_glass_pane_post"))
-                    .texture("pane", ResourceLocation.fromNamespaceAndPath("connectedglass", texture))
-                    .texture("edge", ResourceLocation.fromNamespaceAndPath("connectedglass", texture + "_edge"))
-                    .connection(DefaultConnectionPredicates.isSameBlock())
+                    .material("pane", ResourceLocation.fromNamespaceAndPath("connectedglass", texture))
+                    .material("edge", ResourceLocation.fromNamespaceAndPath("connectedglass", texture + "_edge"))
+                    .defaultConnections(DefaultConnectionPredicates.isSameBlock())
                     .build()
             )
         );
@@ -80,9 +81,9 @@ public class CGFusionModelGenerator extends FusionModelProvider {
                 DefaultModelTypes.CONNECTING,
                 ConnectingModelData.builder()
                     .parent(ResourceLocation.fromNamespaceAndPath("connectedglass", "block/template_glass_pane_side"))
-                    .texture("pane", ResourceLocation.fromNamespaceAndPath("connectedglass", texture))
-                    .texture("edge", ResourceLocation.fromNamespaceAndPath("connectedglass", texture + "_edge"))
-                    .connection(DefaultConnectionPredicates.matchState(block, Pair.of(CGPaneBlock.NORTH, true)).or(DefaultConnectionPredicates.isSameBlock().and(notUpOrDown)))
+                    .material("pane", ResourceLocation.fromNamespaceAndPath("connectedglass", texture))
+                    .material("edge", ResourceLocation.fromNamespaceAndPath("connectedglass", texture + "_edge"))
+                    .defaultConnections(DefaultConnectionPredicates.matchState(List.of(block), Pair.of(CGPaneBlock.NORTH, true)).or(DefaultConnectionPredicates.isSameBlock().and(notUpOrDown)))
                     .build()
             )
         );
@@ -91,9 +92,9 @@ public class CGFusionModelGenerator extends FusionModelProvider {
                 DefaultModelTypes.CONNECTING,
                 ConnectingModelData.builder()
                     .parent(ResourceLocation.fromNamespaceAndPath("connectedglass", "block/template_glass_pane_side"))
-                    .texture("pane", ResourceLocation.fromNamespaceAndPath("connectedglass", texture))
-                    .texture("edge", ResourceLocation.fromNamespaceAndPath("connectedglass", texture + "_edge"))
-                    .connection(DefaultConnectionPredicates.matchState(block, Pair.of(CGPaneBlock.EAST, true)).or(DefaultConnectionPredicates.isSameBlock().and(notUpOrDown)))
+                    .material("pane", ResourceLocation.fromNamespaceAndPath("connectedglass", texture))
+                    .material("edge", ResourceLocation.fromNamespaceAndPath("connectedglass", texture + "_edge"))
+                    .defaultConnections(DefaultConnectionPredicates.matchState(List.of(block), Pair.of(CGPaneBlock.EAST, true)).or(DefaultConnectionPredicates.isSameBlock().and(notUpOrDown)))
                     .build()
             )
         );
@@ -102,9 +103,9 @@ public class CGFusionModelGenerator extends FusionModelProvider {
                 DefaultModelTypes.CONNECTING,
                 ConnectingModelData.builder()
                     .parent(ResourceLocation.fromNamespaceAndPath("connectedglass", "block/template_glass_pane_side_alt"))
-                    .texture("pane", ResourceLocation.fromNamespaceAndPath("connectedglass", texture))
-                    .texture("edge", ResourceLocation.fromNamespaceAndPath("connectedglass", texture + "_edge"))
-                    .connection(DefaultConnectionPredicates.matchState(block, Pair.of(CGPaneBlock.SOUTH, true)).or(DefaultConnectionPredicates.isSameBlock().and(notUpOrDown)))
+                    .material("pane", ResourceLocation.fromNamespaceAndPath("connectedglass", texture))
+                    .material("edge", ResourceLocation.fromNamespaceAndPath("connectedglass", texture + "_edge"))
+                    .defaultConnections(DefaultConnectionPredicates.matchState(List.of(block), Pair.of(CGPaneBlock.SOUTH, true)).or(DefaultConnectionPredicates.isSameBlock().and(notUpOrDown)))
                     .build()
             )
         );
@@ -113,9 +114,9 @@ public class CGFusionModelGenerator extends FusionModelProvider {
                 DefaultModelTypes.CONNECTING,
                 ConnectingModelData.builder()
                     .parent(ResourceLocation.fromNamespaceAndPath("connectedglass", "block/template_glass_pane_side_alt"))
-                    .texture("pane", ResourceLocation.fromNamespaceAndPath("connectedglass", texture))
-                    .texture("edge", ResourceLocation.fromNamespaceAndPath("connectedglass", texture + "_edge"))
-                    .connection(DefaultConnectionPredicates.matchState(block, Pair.of(CGPaneBlock.WEST, true)).or(DefaultConnectionPredicates.isSameBlock().and(notUpOrDown)))
+                    .material("pane", ResourceLocation.fromNamespaceAndPath("connectedglass", texture))
+                    .material("edge", ResourceLocation.fromNamespaceAndPath("connectedglass", texture + "_edge"))
+                    .defaultConnections(DefaultConnectionPredicates.matchState(List.of(block), Pair.of(CGPaneBlock.WEST, true)).or(DefaultConnectionPredicates.isSameBlock().and(notUpOrDown)))
                     .build()
             )
         );
@@ -124,9 +125,9 @@ public class CGFusionModelGenerator extends FusionModelProvider {
                 DefaultModelTypes.CONNECTING,
                 ConnectingModelData.builder()
                     .parent(ResourceLocation.fromNamespaceAndPath("connectedglass", "block/template_glass_pane_noside"))
-                    .texture("pane", ResourceLocation.fromNamespaceAndPath("connectedglass", texture))
-                    .texture("edge", ResourceLocation.fromNamespaceAndPath("connectedglass", texture + "_edge"))
-                    .connection(DefaultConnectionPredicates.isSameBlock())
+                    .material("pane", ResourceLocation.fromNamespaceAndPath("connectedglass", texture))
+                    .material("edge", ResourceLocation.fromNamespaceAndPath("connectedglass", texture + "_edge"))
+                    .defaultConnections(DefaultConnectionPredicates.isSameBlock())
                     .build()
             )
         );
@@ -135,9 +136,9 @@ public class CGFusionModelGenerator extends FusionModelProvider {
                 DefaultModelTypes.CONNECTING,
                 ConnectingModelData.builder()
                     .parent(ResourceLocation.fromNamespaceAndPath("connectedglass", "block/template_glass_pane_noside_alt"))
-                    .texture("pane", ResourceLocation.fromNamespaceAndPath("connectedglass", texture))
-                    .texture("edge", ResourceLocation.fromNamespaceAndPath("connectedglass", texture + "_edge"))
-                    .connection(DefaultConnectionPredicates.isSameBlock())
+                    .material("pane", ResourceLocation.fromNamespaceAndPath("connectedglass", texture))
+                    .material("edge", ResourceLocation.fromNamespaceAndPath("connectedglass", texture + "_edge"))
+                    .defaultConnections(DefaultConnectionPredicates.isSameBlock())
                     .build()
             )
         );
