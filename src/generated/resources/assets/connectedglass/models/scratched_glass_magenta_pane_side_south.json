@@ -1,8 +1,8 @@
 {
   "parent": "connectedglass:block/template_glass_pane_side_alt",
   "textures": {
-    "edge": "connectedglass:scratched_glass/scratched_glass_magenta_edge",
-    "pane": "connectedglass:scratched_glass/scratched_glass_magenta"
+    "pane": "connectedglass:scratched_glass/scratched_glass_magenta",
+    "edge": "connectedglass:scratched_glass/scratched_glass_magenta_edge"
   },
   "connections": {
     "predicates": [
