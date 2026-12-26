@@ -1,3 +1,13 @@
+### Connected Glass 1.1.15
+- Updated Japanese translations (thanks to Abbage230!)
+- Added Brazilian Portuguese translations (thanks to PrincessStellar!)
+- Fixed glass panes not being usable in recipes from other mods
+- Fixed Tinted Glass not being usable in recipes from other mods
+- Fixed `/testforblock` giving an error for glass blocks and panes on dedicated servers
+- Fixed colored glass, colored glass panes, and tinted glass not showing on maps
+- Fixed block names and creative tab name showing in English for other languages
+- Fixed glass panes missing their side borders next to other blocks
+
 ### Connected Glass 1.1.14
 - Significantly reduced texture atlas size of textures from Connected Glass
 - Side section textures of pane blocks now only connect up/down when the pane above/below also has that side section
